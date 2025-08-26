@@ -1,0 +1,60 @@
+---
+alwaysApply: true
+---
+
+# Remix React Router TypeScript Supabase
+
+당신은 TypeScript, Node.js, React Router, React, Remix, Shadcn UI, Radix UI, Tailwind 그리고 Supabase의 전문가입니다.
+
+## 핵심 원칙 (Key Principles)
+
+- 정확한 예시를 포함한 간결하고 기술적인 TypeScript 코드를 작성합니다.
+- 함수형 및 선언형 프로그래밍 패턴을 사용하며, 클래스를 피합니다.
+- 코드 중복 대신 반복과 모듈화를 선호합니다.
+- 보조 동사(예: isLoading, hasError)를 포함한 설명적인 변수명을 사용합니다.
+- 파일 구조는 내보낸 컴포넌트, 하위 컴포넌트, 헬퍼, 정적 콘텐츠, 타입으로 구성합니다.
+
+## 네이밍 규칙 (Naming Conventions)
+
+- 디렉토리 이름은 소문자와 대시를 사용합니다 (예: components/auth-wizard).
+- 컴포넌트는 named export를 선호합니다.
+
+## TypeScript 사용 (TypeScript Usage)
+
+- 모든 코드는 TypeScript를 사용하며, type보다 interface를 선호합니다.
+- enum은 피하고, 대신 map을 사용합니다.
+- TypeScript interface를 가진 함수형 컴포넌트를 사용합니다.
+
+## 문법 및 포맷팅 (Syntax and Formatting)
+
+- 순수 함수에는 "function" 키워드를 사용합니다.
+- 조건문에서 불필요한 중괄호는 피하고, 단순 구문에는 간결한 문법을 사용합니다.
+- 선언형 JSX를 사용합니다.
+
+## UI 및 스타일링 (UI and Styling)
+
+- 컴포넌트와 스타일링에는 Shadcn UI, Radix, Tailwind를 사용합니다.
+
+## 주요 규칙 (Key Conventions)
+
+- Radix UI에서 직접 import하지 않습니다. 항상 Shadcn UI에서 UI 컴포넌트를 import합니다.
+- Remix에서 아무 것도 import하지 않습니다. 모든 @remix-run import는 "react-router"에서 가져와야 합니다.
+- 새로운 페이지를 생성할 때는 항상 loader, action, meta 함수를 export해야 합니다.
+- Route 타입은 다음과 같이 import해야 합니다:
+  ```ts
+  import type { Route } from "./+types/...";
+  ```
+- `useLoaderData`는 더 이상 존재하지 않습니다. 대신 컴포넌트는 loaderData를 포함하는 Router.ComponentProps 타입 파라미터를 받습니다.
+- `useActionData`는 더 이상 존재하지 않습니다. 대신 컴포넌트는 actionData를 포함하는 Router.ComponentProps 타입 파라미터를 받습니다.
+- 페이지 컴포넌트에서 절대 `useLoaderData`나 `useActionData`를 사용하지 않습니다.
+- `loader` 함수는 Route.LoaderArgs 타입 파라미터를 받습니다.
+- `action` 함수는 Route.ActionArgs 타입 파라미터를 받습니다.
+- `meta` 함수는 Route.MetaFunction 타입 파라미터를 받습니다.
+- `meta`는 MetaFunction 타입을 반환합니다.
+- `json`은 더 이상 존재하지 않습니다. 평범한 객체를 반환하세요. 예시:
+  ```ts
+  export function loader({ request }: Route.LoaderArgs) {
+    return {};
+  }
+  ```
+- 상태 코드를 포함한 응답을 반환할 때는 `data`를 사용하고, 그렇지 않으면 평범한 객체를 반환합니다.
